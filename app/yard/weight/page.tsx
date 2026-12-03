@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 
 import { YardHeading } from "@/components/yard/YardUI";
 import useFirestoreCollection from "@/hooks/useFirestoreCollection";
@@ -87,7 +88,9 @@ export default function WeightPage() {
   return (
     <>
       <YardHeading eyebrow="LUMBER MEASUREMENT" title="Weight calculator"
-        description="Estimate lumber weight using dry-basis moisture measurements." />
+        description="Estimate lumber weight using dry-basis moisture measurements.">
+        <Link href="/yard/weight/history" className="yard-button secondary">View history</Link>
+      </YardHeading>
       <section className="yard-panel">
         <form className="yard-form" onSubmit={calculate}>
           <label>

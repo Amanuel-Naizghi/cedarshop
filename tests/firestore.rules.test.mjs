@@ -1,7 +1,7 @@
 import { after, before, beforeEach, test } from "node:test";
 import { readFile } from "node:fs/promises";
 import { assertFails, assertSucceeds, initializeTestEnvironment } from "@firebase/rules-unit-testing";
-import { collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
+import { collection, deleteDoc, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, setDoc, updateDoc } from "firebase/firestore";
 import { calculateWeight } from "../utils/weightCalculation.ts";
 
 let environment;
@@ -45,6 +45,8 @@ test("yard staff can save and read an estimate and its results match the formula
   const snapshot = await assertSucceeds(getDoc(ref));
   const saved = snapshot.data();
   if (saved.dryWeight !== 400 || saved.waterWeight !== 100 || Math.abs(saved.adjustedWeight - 448) > 1e-10) throw new Error("Saved calculation does not match the formula");
+  const history = await assertSucceeds(getDocs(query(collection(db, "weightCalculations"), orderBy("createdAt", "desc"), limit(50))));
+  if (history.size !== 1 || history.docs[0].id !== "calc-1") throw new Error("Saved calculation was not returned in history");
 });
 
 test("records reject unauthorized users, invalid targets, and later edits", async () => {

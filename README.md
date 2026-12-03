@@ -72,7 +72,8 @@ version, staff ID, and server timestamp in Firestore. The target is stored with
 each record, so changing a product's target does not change previous records.
 These client-generated estimates are informational; authoritative pricing or
 inventory decisions require trusted backend validation. Hardware integration,
-history screens, and reports are not implemented yet.
+and report generation are not implemented yet. **Weight history** in the yard
+workspace shows the latest 50 saved calculations, including the target used.
 
 To run the calculation tests:
 
